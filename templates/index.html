@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx-ext-ws@2.0.4" integrity="sha384-1RwI/nvUSrMRuNj7hX1+27J8XDdCoSLf0EjEyF69nacuWyiJYoQ/j39RT1mSnd2G" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Realtime Chat</title>
+  </head>
+  <body>
+
+    <h1 class="text-3xl text-center p-4">Chat</h1>
+    <div htmx-ext="ws" ws-connect="/ws">
+      <div class="flex bg-gray-100 p-4">
+        <ul id="chat_room" hx-swap="beforeend" hx-swap-oob="beforeend">
+        </ul>
+      </div>
+
+      <form id='form' ws-send>
+        <input type="text" name="text" class="border-2 border-gray-300 p-2" placeholder="Type your message">
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2">Send</button>
+      </form>
+
+    </div>
+
+  </body>
+</html>
+
